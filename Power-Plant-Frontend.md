@@ -1,1 +1,0 @@
-Here you will find further details about the Implementation and Features of the Power Plant Frontend service.
