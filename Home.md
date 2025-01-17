@@ -1,1 +1,1 @@
-Welcome to the Power-Plant-Frontend wiki!
+Here you will find further details about the Implementation and Features of the Power Plant Frontend service.
