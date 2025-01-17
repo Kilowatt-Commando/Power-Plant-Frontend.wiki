@@ -13,9 +13,15 @@ During the development of this project we used several workflows to automate dif
    Note that, in order to use the semantic-versioning like we do it is of upmost importance to ensure that every commit follows the chosen commit-convention. In our case we decided to use the conventional-commits convention with slight modifications like including `ref` as a shorter version for `refactor`.
 
 * **`Mergify`** - With the help of this app that is automatically triggered based on given rules, we automated merging, assigning of reviewers, updating-branches and more. Personally, I found this one also very interesting because there are so many possibilities as to what can be done. I would like to address some of the key aspects of how we used Mergify to automate some tasks.
-   * Auto Merging 
-   * Auto Assigning Reviewer
-   * Auto Update Branch when base (canary | main) is ahead
+   * `Auto Merging`
+     Given that we have set up protection rules that enforces the use of Pull requests to modify the main branch, we had to always merge our changes into the given branch, once all status checks have passed, manually. Since some of our workflows take some time until they have downloaded all the packages and finished their task, this led to the fact that we often had to wait until we could merge. While there is the `Auto-Merge` feature in GitHub were you can pre-define the merge-commit message once merging is no longer blocked, but we wanted to automate this process instead. 
+     This means that Mergify re-checked the status of a Pull request on every change (commit, workflow execution, label, ...) to check if all conditions are met. 
+
+   * `Auto Assigning Reviewer`
+     Since some members started later with the development we did not have a lot of options when to comes to reviewers. Given that two people work on the Frontend service, we decided to request reviews from each other and if necessary and possible from other people (for awareness and input). To make it more convenient we used Mergify to assign the corresponding reviewer to a given Pull request once all the status checks have passed, assuming that the Pull request is done at that point. This way, Mergify would wait for the review to be submitted to continue merging the Pull request. In case the Pull request was not done at this point in time or is to be merged manually, we could simply add the `manual-merge` label to a Pull request, which stopped the auto-merge behavior of Mergify for this PR.  
+
+   * `Auto Update Branch when base (canary | main) is ahead`
+     Since our protection rules include that every branch must be up-to-date before being able to merge, we decided to make the update-branch action automatic. In other words, Mergify re-checked every Pull request whenever the PR itself was updated or when the base-branch was modified. In the latter, it then notified the PR author about the fact that the branch is behind and then auto-updated the branch. This way, all our branches were up-to-date before merging them.  
 
 The workflows that we have mentioned above are the ones that we relied on the most. In other words, these are the main one that we have used during our development. Eventually, we then added further workflows to make the development process easier by automating certain tasks.
 
